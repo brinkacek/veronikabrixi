@@ -287,6 +287,12 @@ def render_service(meta, body):
         ALL_FAQ.append((meta["faqGroup"], q, a, path))
     aside = meta["aside"]
     price_cls = "price price--text" if aside.get("priceText") else "price"
+    aside2 = meta.get("aside2")
+    aside2_html = ""
+    if aside2:
+        aside2_html = (f'<aside class="aside" aria-label="{esc(aside2["label"])}">'
+                       f'<span class="eyebrow">{esc(aside2["label"])}</span>'
+                       f'<span class="price">{aside2["price"]}</span></aside></div>')
     inc = "".join(f"<li>{x}</li>" for x in aside["includes"])
     facts = "".join(f'<span class="fact">{f}</span>' for f in meta.get("facts", []))
     related = meta.get("related", [])
@@ -330,6 +336,7 @@ def render_service(meta, body):
 {faq_block}
 {LEGAL}
   </div>
+  {'<div class="aside-col">' if aside2 else ""}
   <aside class="aside" aria-label="Shrnutí služby">
     <span class="eyebrow">{esc(aside.get("label", "Cena"))}</span>
     <span class="{price_cls}">{aside["price"]}</span>
@@ -339,6 +346,7 @@ def render_service(meta, body):
     <a class="btn btn-primary" href="{aside.get("ctaHref", "/kontakt?tema=" + meta["nav"])}">{aside.get("cta", "Domluvit konzultaci")}</a>
     <span class="alt">nebo zavolejte <a href="tel:+420723263623">+420 723 263 623</a></span>
   </aside>
+  {aside2_html}
 </div></section>
 {rel_html}
 {cta(meta.get("ctaH", "Nevíte, co vybrat? Napište mi."), meta.get("ctaP", "Ráda vám poradím, která forma spolupráce bude pro vás nejvhodnější. Obvykle odpovídám do 24–48 hodin."))}
